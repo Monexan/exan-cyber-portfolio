@@ -17,3 +17,6 @@
     "tailwindcss": "^4.3.5"
   }
 }
+  "engines": {
+    "node": ">=22.23.4"
+  },
