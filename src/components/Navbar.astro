@@ -1,0 +1,79 @@
+---
+import { site, url } from '../data/site';
+
+const strip = (p: string) => p.replace(/\/+$/, '') || '/';
+const current = strip(Astro.url.pathname);
+
+const links = [
+  { label: 'Home', path: '/' },
+  { label: 'Education & Skills', path: '/experience' },
+  { label: 'Projects', path: '/projects' },
+  { label: 'Reflections & Docs', path: '/reflections' },
+  { label: 'Contact', path: '/reflections#contact' },
+].map((l) => {
+  const href = url(l.path);
+  const isActive = !l.path.includes('#') && strip(href) === current;
+  return { ...l, href, isActive };
+});
+---
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href={url('/')}>
+      <span class="brand-dot" aria-hidden="true"></span>
+      {site.name}
+    </a>
+
+    <button
+      class="nav-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="nav-menu"
+      aria-label="Open menu"
+      data-nav-toggle
+    >
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <line x1="4" y1="7" x2="20" y2="7"></line>
+        <line x1="4" y1="12" x2="20" y2="12"></line>
+        <line x1="4" y1="17" x2="20" y2="17"></line>
+      </svg>
+    </button>
+
+    <nav aria-label="Main">
+      <ul id="nav-menu" class="nav-links" data-nav-menu data-open="false">
+        {links.map((l) => (
+          <li>
+            <a href={l.href} aria-current={l.isActive ? 'page' : undefined}>{l.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('[data-nav-toggle]');
+  const menu = document.querySelector<HTMLElement>('[data-nav-menu]');
+
+  if (btn && menu) {
+    const setOpen = (open: boolean) => {
+      menu.dataset.open = String(open);
+      btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    };
+
+    btn.addEventListener('click', () => setOpen(menu.dataset.open !== 'true'));
+
+    menu.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).closest('a')) setOpen(false);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menu.dataset.open === 'true') {
+        setOpen(false);
+        btn.focus();
+      }
+    });
+  }
+</script>

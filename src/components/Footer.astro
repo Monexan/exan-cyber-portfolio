@@ -1,0 +1,23 @@
+---
+import { site, url } from '../data/site';
+
+const year = new Date().getFullYear();
+const external = [
+  { label: 'LinkedIn', href: site.links.linkedin },
+  { label: 'GitHub', href: site.links.github },
+  ...site.links.other,
+].filter((l) => l.href);
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>&copy; {year} {site.name}. All rights reserved.</p>
+    <ul class="footer-links">
+      <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+      <li><a href={url('/reflections#contact')}>Contact</a></li>
+      {external.map((l) => (
+        <li><a href={l.href} target="_blank" rel="noopener noreferrer">{l.label}</a></li>
+      ))}
+    </ul>
+  </div>
+</footer>
