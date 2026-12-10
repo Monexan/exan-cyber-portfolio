@@ -11,10 +11,11 @@ if (!hasWordCloud) console.warn('[portfolio] Missing public/images/word-cloud.jp
 
 const initials = site.name.split(' ').map((n) => n[0]).join('');
 const academic = [
-  ['College', profile.academic.college],
-  ['Degree program', profile.academic.degree],
-  ['Academic classification', profile.academic.classification],
-  ['Expected graduation', profile.academic.graduation],
+  { label: 'College', value: profile.academic.college, wide: false },
+  { label: 'Academic classification', value: profile.academic.classification, wide: false },
+  { label: 'Expected graduation', value: profile.academic.graduation, wide: false },
+  { label: 'Degree program', value: profile.academic.degree, wide: true },
+  { label: 'Previous degree', value: profile.academic.priorDegree, wide: true },
 ];
 const hasBackground = profile.organizations.length > 0 || profile.experience.length > 0;
 ---
@@ -52,8 +53,8 @@ const hasBackground = profile.organizations.length > 0 || profile.experience.len
     <h2 id="academic-title">Academic profile</h2>
     <div class="card">
       <dl class="facts">
-        {academic.map(([label, value]) => (
-          <div><dt>{label}</dt><dd>{value}</dd></div>
+        {academic.map((a) => (
+          <div class={a.wide ? 'wide' : undefined}><dt>{a.label}</dt><dd>{a.value}</dd></div>
         ))}
       </dl>
     </div>

@@ -4,6 +4,7 @@ export const profile = {
     degree: "Associate of Applied Science (AAS) in Computer Systems Networking (Cybersecurity)",
     classification: "Sophomore (final semester)",
     graduation: "December 2026 (Highest Honors)",
+    priorDegree: "Bachelor of Science in Economics, Université d'État d'Haïti",
   },
 
   intro: [
