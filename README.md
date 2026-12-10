@@ -1,43 +1,57 @@
-# Astro Starter Kit: Minimal
+# Exan Moncher – Cybersecurity Portfolio
 
-```sh
-npm create astro@latest -- --template minimal
+Live site: https://Monexan.github.io/exan-cyber-portfolio/
+
+A static portfolio built with [Astro](https://astro.build), custom CSS, and Astro Content Collections.
+Every push to `main` is built and deployed to GitHub Pages automatically (GitHub Actions).
+
+## One-time setup
+
+1. Install [VS Code](https://code.visualstudio.com), [Node.js](https://nodejs.org) (version 22.23.4 or newer) and [Git](https://git-scm.com).
+2. In VS Code: **View → Command Palette → Git: Clone**, paste the repository URL, and open the folder.
+3. Open a terminal in VS Code (**Terminal → New Terminal**) and run `npm install`.
+
+## Preview locally
+
+```bash
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Open http://localhost:4321/exan-cyber-portfolio/ . The page refreshes when you save a file. Stop the server with `Ctrl+C`.
 
-## 🚀 Project Structure
+## Where things live
 
-Inside of your Astro project, you'll see the following folders and files:
+| To change…                         | Edit…                                              |
+| ---------------------------------- | -------------------------------------------------- |
+| Name, email, LinkedIn/GitHub links | `src/data/site.ts`                                 |
+| Intro, goals, role model, skills   | `src/data/profile.ts`                              |
+| Reflections, document list         | `src/data/extras.ts`                               |
+| A project / lab                    | `src/content/projects/*.md` (one file per project) |
+| A course                           | `src/content/courses/*.md`                         |
+| A certification or training        | `src/content/certifications/*.md`                  |
+| Headshot / word cloud              | `public/images/headshot.jpg`, `word-cloud.jpg`     |
+| Project screenshots                | `public/images/projects/`                          |
+| Résumé and PDFs                    | `public/docs/` (the résumé must be `resume.pdf`)   |
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+### Add a project
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+Copy an existing file in `src/content/projects/`, rename it, and edit the fields. The `category` must be one of:
+`cyberops`, `workforce-simulation`, `xp-cyber-range`, `ncl`, `independent`.
+To show screenshots, put the files in `public/images/projects/` and list them under `images:` with alt text.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+### Add a document
 
-Any static assets, like images, can be placed in the `public/` directory.
+Put the PDF in `public/docs/` and make sure its filename is listed in `src/data/extras.ts`. Documents that are not in the folder are hidden automatically.
 
-## 🧞 Commands
+## Publish changes
 
-All commands are run from the root of the project, from a terminal:
+1. Save your files.
+2. In VS Code open **Source Control** (left sidebar), type a short message, and click **Commit**.
+3. Click **Sync Changes**.
+4. Watch the **Actions** tab on GitHub. When the run turns green, the live site is updated (about a minute).
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+## Before every publish
 
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- Run `npm run build` and fix any error it prints.
+- Never commit passwords, API keys, tokens, private IP addresses or unredacted screenshots.
+- Keep personal phone numbers and home addresses off the site, the résumé and all PDFs.
