@@ -1,10 +1,75 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { getCollection } from 'astro:content';
+
+const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+
+const categories = [
+  { id: 'cyberops', label: 'CyberOps Projects', optional: false },
+  { id: 'workforce-simulation', label: 'Cybersecurity Workforce Simulation Series', optional: false },
+  { id: 'xp-cyber-range', label: 'XP Cyber Range Challenges', optional: false },
+  { id: 'ncl', label: 'National Cyber League (NCL) / Cyber Skyline', optional: false },
+  { id: 'independent', label: 'Independent Projects', optional: true },
+];
+
+const sections = categories
+  .map((c) => ({ ...c, items: all.filter((p) => p.data.category === c.id) }))
+  .filter((s) => s.items.length > 0 || !s.optional);
 ---
-<BaseLayout title="Projects">
+
+<BaseLayout title="Projects" description="Hands-on cybersecurity projects: CyberOps, workforce simulations, XP Cyber Range and NCL.">
   <section class="container section">
-    <h1>Projects</h1>
-    <p class="muted">Content coming in Step 6.</p>
-    <div id="contact"></div>
+    <p class="eyebrow">Hands-on experience</p>
+    <h1>Projects &amp; hands-on experience</h1>
+    <p class="muted lead">Labs and challenges from ITSY 2472 and independent work, in my own words.</p>
+    <nav class="jump" aria-label="Project categories">
+      <ul>{sections.map((s) => <li><a href={`#${s.id}`}>{s.label}</a></li>)}</ul>
+    </nav>
   </section>
+
+  {sections.map((s) => (
+    <section class="container section" id={s.id} aria-labelledby={`${s.id}-title`}>
+      <h2 id={`${s.id}-title`}>{s.label}</h2>
+      {s.items.length === 0 ? (
+        <p class="muted">Entries coming soon.</p>
+      ) : (
+        <div class="stack">{s.items.map((p) => <ProjectCard project={p} />)}</div>
+      )}
+    </section>
+  ))}
+
+  <dialog id="lightbox" class="lightbox" aria-label="Image viewer">
+    <form method="dialog">
+      <button class="btn btn-outline" aria-label="Close image viewer">Close</button>
+    </form>
+    <img id="lightbox-img" alt="" />
+    <p id="lightbox-caption"></p>
+    <p class="muted">Click the image to zoom in or out. Press Esc to close.</p>
+  </dialog>
+
+  <script>
+    const dialog = document.querySelector<HTMLDialogElement>('#lightbox');
+    const img = document.querySelector<HTMLImageElement>('#lightbox-img');
+    const caption = document.querySelector<HTMLElement>('#lightbox-caption');
+    let lastTrigger: HTMLElement | null = null;
+
+    if (dialog && img && caption) {
+      document.querySelectorAll<HTMLElement>('[data-lightbox]').forEach((el) => {
+        el.addEventListener('click', () => {
+          lastTrigger = el;
+          img.src = el.dataset.src ?? '';
+          img.alt = el.dataset.alt ?? '';
+          img.classList.remove('zoomed');
+          caption.textContent = el.dataset.caption || el.dataset.alt || '';
+          dialog.showModal();
+        });
+      });
+      img.addEventListener('click', () => img.classList.toggle('zoomed'));
+      dialog.addEventListener('click', (e) => {
+        if (e.target === dialog) dialog.close();
+      });
+      dialog.addEventListener('close', () => lastTrigger?.focus());
+    }
+  </script>
 </BaseLayout>

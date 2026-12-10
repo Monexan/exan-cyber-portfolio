@@ -1,0 +1,63 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import SkillBadge from './SkillBadge.astro';
+import { url } from '../data/site';
+import { publicFileExists } from '../lib/files';
+
+interface Props { project: CollectionEntry<'projects'> }
+const { project } = Astro.props;
+const { title, description, tools, actions, outcomes, images, links } = project.data;
+
+// Only show screenshots that really exist, so nothing renders broken.
+const shown = images.filter((img) => {
+  const ok = publicFileExists(`images/projects/${img.file}`);
+  if (!ok) console.warn(`[portfolio] Missing public/images/projects/${img.file} (${project.id})`);
+  return ok;
+});
+const href = (h: string) => (h.startsWith('/') ? url(h) : h);
+---
+
+<article class="card project" aria-labelledby={`p-${project.id}`}>
+  <h3 id={`p-${project.id}`}>{title}</h3>
+  <p>{description}</p>
+
+  <h4>Tools &amp; platforms</h4>
+  <ul class="badges">{tools.map((t) => <li><SkillBadge label={t} /></li>)}</ul>
+
+  <h4>Actions &amp; accomplishments</h4>
+  <ul class="bullets">{actions.map((a) => <li>{a}</li>)}</ul>
+
+  <h4>Learning outcomes</h4>
+  <p>{outcomes}</p>
+
+  {shown.length > 0 && (
+    <>
+      <h4>Visual evidence</h4>
+      <ul class="thumbs">
+        {shown.map((img) => (
+          <li>
+            <button
+              type="button"
+              class="thumb"
+              data-lightbox
+              data-src={url(`/images/projects/${img.file}`)}
+              data-alt={img.alt}
+              data-caption={img.caption ?? ''}
+              aria-label={`Enlarge image: ${img.alt}`}
+            >
+              <img src={url(`/images/projects/${img.file}`)} alt={img.alt} loading="lazy" />
+            </button>
+          </li>
+        ))}
+      </ul>
+    </>
+  )}
+
+  {links.length > 0 && (
+    <p class="project-links">
+      {links.map((l) => (
+        <a class="btn btn-outline" href={href(l.href)} target="_blank" rel="noopener noreferrer">{l.label}</a>
+      ))}
+    </p>
+  )}
+</article>

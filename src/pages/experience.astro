@@ -1,10 +1,120 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SkillBadge from '../components/SkillBadge.astro';
+import { getCollection } from 'astro:content';
+import { profile } from '../data/profile';
+
+const sort = (a: { data: { order: number } }, b: { data: { order: number } }) => a.data.order - b.data.order;
+const courses = (await getCollection('courses')).sort(sort);
+const certs = (await getCollection('certifications')).sort(sort);
+const earned = certs.filter((c) => c.data.status === 'earned');
+const training = certs.filter((c) => c.data.status === 'completed-training');
+const pending = certs.filter((c) => c.data.status === 'in-progress' || c.data.status === 'planned');
+
+const skillGroups = [
+  { title: 'Tools & Platforms', items: profile.skills.tools },
+  { title: 'Technical Security Areas', items: profile.skills.technical },
+  { title: 'Professional Skills', items: profile.skills.professional },
+];
 ---
-<BaseLayout title="Education &amp; Skills">
+
+<BaseLayout title="Education & Skills" description="Degree, cybersecurity coursework, skills matrix and certifications.">
   <section class="container section">
-    <h1>Education &amp; Skills</h1>
-    <p class="muted">Content coming in Step 6.</p>
-    <div id="contact"></div>
+    <p class="eyebrow">Education &amp; skills</p>
+    <h1>Education, coursework &amp; certifications</h1>
+    <p class="muted lead">
+      My academic path, the skills it built, and the credentials I hold or am pursuing.
+    </p>
+  </section>
+
+  <section class="container section" aria-labelledby="edu-title">
+    <h2 id="edu-title">Education</h2>
+    <div class="stack">
+      {profile.education.map((e) => (
+        <div class="card">
+          <h3>{e.degree}</h3>
+          <p class="muted">{[e.school, e.date].filter(Boolean).join(' · ')}</p>
+          {e.note && <p>{e.note}</p>}
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="courses-title">
+    <h2 id="courses-title">Cybersecurity coursework</h2>
+    <div class="grid-2">
+      {courses.map((c) => (
+        <article class="card">
+          <p class="course-code">{c.data.code}</p>
+          <h3>{c.data.title}</h3>
+          <p><span class="chip">{c.data.status}</span></p>
+          <p>{c.data.learned}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="skills-title">
+    <h2 id="skills-title">Cybersecurity skills matrix</h2>
+    <div class="grid-2">
+      {skillGroups.map((g) => (
+        <div class="card">
+          <h3>{g.title}</h3>
+          <ul class="badges">{g.items.map((s) => <li><SkillBadge label={s} /></li>)}</ul>
+        </div>
+      ))}
+    </div>
+    {profile.skills.notes.length > 0 && (
+      <div class="subsection">
+        <h3>How these skills connect to my projects</h3>
+        <ul class="bullets">{profile.skills.notes.map((n) => <li>{n}</li>)}</ul>
+      </div>
+    )}
+  </section>
+
+  <section class="container section" aria-labelledby="certs-title">
+    <h2 id="certs-title">Certifications &amp; professional development</h2>
+
+    <h3>Earned certifications &amp; completed training</h3>
+    {earned.length > 0 && (
+      <>
+        <h4 class="muted">Certifications earned</h4>
+        <ul class="cert-list">
+          {earned.map((c) => (
+            <li>
+              <strong>{c.data.name}</strong>
+              <span class="muted">{[c.data.issuer, c.data.date].filter(Boolean).join(' · ')}</span>
+            </li>
+          ))}
+        </ul>
+      </>
+    )}
+    {training.length > 0 && (
+      <>
+        <h4 class="muted">Workshops, competitions &amp; training</h4>
+        <ul class="cert-list">
+          {training.map((c) => (
+            <li>
+              <strong>{c.data.name}</strong>
+              <span class="muted">{[c.data.issuer, c.data.date].filter(Boolean).join(' · ')}</span>
+            </li>
+          ))}
+        </ul>
+      </>
+    )}
+
+    {pending.length > 0 && (
+      <>
+        <h3>In progress &amp; planned</h3>
+        <div class="stack">
+          {pending.map((c) => (
+            <div class="card">
+              <h4>{c.data.name} <span class="chip">{c.data.status === 'planned' ? 'Planned' : 'In progress'}</span></h4>
+              {c.data.why && <p>{c.data.why}</p>}
+            </div>
+          ))}
+        </div>
+      </>
+    )}
   </section>
 </BaseLayout>

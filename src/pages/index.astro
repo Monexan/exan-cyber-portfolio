@@ -1,11 +1,122 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { site } from '../data/site';
+import { site, url } from '../data/site';
+import { profile } from '../data/profile';
+import { publicFileExists } from '../lib/files';
+
+const hasHeadshot = publicFileExists('images/headshot.jpg');
+const hasWordCloud = publicFileExists('images/word-cloud.jpg');
+if (!hasHeadshot) console.warn('[portfolio] Missing public/images/headshot.jpg');
+if (!hasWordCloud) console.warn('[portfolio] Missing public/images/word-cloud.jpg');
+
+const initials = site.name.split(' ').map((n) => n[0]).join('');
+const academic = [
+  ['College', profile.academic.college],
+  ['Degree program', profile.academic.degree],
+  ['Academic classification', profile.academic.classification],
+  ['Expected graduation', profile.academic.graduation],
+];
+const hasBackground = profile.organizations.length > 0 || profile.experience.length > 0;
 ---
+
 <BaseLayout>
-  <section class="container section">
-    <p class="eyebrow">Welcome</p>
-    <h1>{site.title}</h1>
-    <p class="muted">Homepage content coming in Step 6.</p>
+  <section class="container section hero" aria-labelledby="page-title">
+    <div>
+      <p class="eyebrow">Cybersecurity · IT Audit · GRC</p>
+      <h1 id="page-title">{site.title}</h1>
+      {profile.intro.map((p) => <p>{p}</p>)}
+      <div class="cta-row">
+        <a class="btn" href={url('/docs/resume.pdf')} target="_blank" rel="noopener noreferrer">
+          View résumé (PDF)
+        </a>
+        <a class="btn btn-outline" href={url('/projects')}>See my projects</a>
+      </div>
+    </div>
+    <figure class="headshot">
+      {hasHeadshot ? (
+        <img src={url('/images/headshot.jpg')} alt={`Professional headshot of ${site.name}`} />
+      ) : (
+        <div class="headshot-fallback" aria-hidden="true">{initials}</div>
+      )}
+    </figure>
   </section>
+
+  <section class="container section" aria-labelledby="goals-title">
+    <p class="eyebrow">Where I'm headed</p>
+    <h2 id="goals-title">Career goals</h2>
+    <p>{profile.goals}</p>
+  </section>
+
+  <section class="container section" aria-labelledby="academic-title">
+    <p class="eyebrow">Education</p>
+    <h2 id="academic-title">Academic profile</h2>
+    <div class="card">
+      <dl class="facts">
+        {academic.map(([label, value]) => (
+          <div><dt>{label}</dt><dd>{value}</dd></div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="role-model-title">
+    <p class="eyebrow">Inspiration</p>
+    <h2 id="role-model-title">Role model: {profile.roleModel.name}</h2>
+    <figure class="quote">
+      <blockquote><p>“{profile.roleModel.quote}”</p></blockquote>
+      <figcaption>
+        {profile.roleModel.name}, {profile.roleModel.title} · {profile.roleModel.source}
+      </figcaption>
+    </figure>
+    <p class="subsection">{profile.roleModel.why}</p>
+  </section>
+
+  {hasBackground && (
+    <section class="container section" aria-labelledby="background-title">
+      <p class="eyebrow">Beyond the classroom</p>
+      <h2 id="background-title">Background &amp; leadership</h2>
+
+      {profile.organizations.length > 0 && (
+        <div class="subsection">
+          <h3>Organizations &amp; honor societies</h3>
+          <ul class="org-list">
+            {profile.organizations.map((o) => (
+              <li>
+                <strong>{o.name}</strong>
+                {o.detail && <p>{o.detail}</p>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {profile.experience.length > 0 && (
+        <div class="subsection">
+          <h3>Professional experience</h3>
+          <ol class="timeline">
+            {profile.experience.map((e) => (
+              <li>
+                <h4>{e.role}</h4>
+                <p class="meta">{[e.org, e.dates].filter(Boolean).join(' · ')}</p>
+                <p>{e.summary}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      )}
+    </section>
+  )}
+
+  {hasWordCloud && (
+    <section class="container section" aria-labelledby="cloud-title">
+      <h2 id="cloud-title">My professional word cloud</h2>
+      <figure class="wordcloud">
+        <img
+          src={url('/images/word-cloud.jpg')}
+          alt="Word cloud of about 30 words describing my skills, values, and cybersecurity interests"
+          loading="lazy"
+        />
+      </figure>
+    </section>
+  )}
 </BaseLayout>

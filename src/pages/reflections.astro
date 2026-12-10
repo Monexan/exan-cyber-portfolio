@@ -1,10 +1,117 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { site, url } from '../data/site';
+import { reflections, documents } from '../data/extras';
+import { publicFileExists } from '../lib/files';
+
+if (!publicFileExists('docs/resume.pdf')) console.warn('[portfolio] Missing public/docs/resume.pdf');
+
+// Only documents that exist in public/docs/ are listed.
+const docs = documents.filter((d) => {
+  const ok = publicFileExists(`docs/${d.file}`);
+  if (!ok) console.warn(`[portfolio] Optional document not found, hidden: public/docs/${d.file}`);
+  return ok;
+});
+
+const external = [
+  { label: 'LinkedIn', href: site.links.linkedin },
+  { label: 'GitHub', href: site.links.github },
+  ...site.links.other,
+].filter((l) => l.href);
 ---
-<BaseLayout title="Reflections &amp; Docs">
+
+<BaseLayout title="Reflections & Docs" description="Course reflections, supporting documents and contact information.">
   <section class="container section">
-    <h1>Reflections &amp; Docs</h1>
-    <p class="muted">Content coming in Step 6.</p>
-    <div id="contact"></div>
+    <p class="eyebrow">Reflections</p>
+    <h1>Reflections &amp; lessons learned</h1>
+    <div class="prose">
+      {reflections.map((r, i) => (
+        <article class="reflection">
+          <h2><span class="course-code">0{i + 1}</span> {r.heading}</h2>
+          <p>{r.body}</p>
+        </article>
+      ))}
+    </div>
   </section>
+
+  <section class="container section" id="documents" aria-labelledby="docs-title">
+    <p class="eyebrow">Supporting documents</p>
+    <h2 id="docs-title">Document vault</h2>
+    <div class="card vault">
+      <div>
+        <h3>Résumé</h3>
+        <p class="muted">My current résumé as a PDF.</p>
+        <p class="cta-row">
+          <a class="btn" href={url('/docs/resume.pdf')} target="_blank" rel="noopener noreferrer">View résumé</a>
+          <a class="btn btn-outline" href={url('/docs/resume.pdf')} download>Download PDF</a>
+        </p>
+      </div>
+      {docs.length > 0 && (
+        <div>
+          <h3>Certificates &amp; reports</h3>
+          <ul class="cert-list">
+            {docs.map((d) => (
+              <li>
+                <span>{d.title}</span>
+                <a href={url(`/docs/${d.file}`)} target="_blank" rel="noopener noreferrer">Open PDF</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="container section" id="contact" aria-labelledby="contact-title">
+    <p class="eyebrow">Contact</p>
+    <h2 id="contact-title">Let's connect</h2>
+    <p>I'm open to entry-level cybersecurity, GRC, IT audit and technical support opportunities.</p>
+    <div class="card">
+      <p class="contact-row">
+        <a class="btn" href={`mailto:${site.email}`}>Email {site.email}</a>
+        <button type="button" class="btn btn-outline" data-copy-email data-email={site.email}>
+          Copy email address
+        </button>
+      </p>
+      <p class="copy-status" role="status" aria-live="polite" data-copy-status></p>
+      {external.length > 0 && (
+        <ul class="footer-links">
+          {external.map((l) => (
+            <li><a href={l.href} target="_blank" rel="noopener noreferrer">{l.label}</a></li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </section>
+
+  <script>
+    const btn = document.querySelector<HTMLButtonElement>('[data-copy-email]');
+    const status = document.querySelector<HTMLElement>('[data-copy-status]');
+
+    if (btn) {
+      btn.addEventListener('click', async () => {
+        const email = btn.dataset.email ?? '';
+        let ok = false;
+        try {
+          await navigator.clipboard.writeText(email);
+          ok = true;
+        } catch {
+          const ta = document.createElement('textarea');
+          ta.value = email;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'absolute';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          ok = document.execCommand('copy');
+          ta.remove();
+        }
+        if (status) {
+          status.textContent = ok
+            ? 'Email address copied to clipboard.'
+            : 'Copy failed. Please select the address manually.';
+        }
+      });
+    }
+  </script>
 </BaseLayout>

@@ -6,26 +6,15 @@ const projects = defineCollection({
   loader: glob({ base: './src/content/projects', pattern: '**/*.md' }),
   schema: z.object({
     title: z.string(),
-    category: z.enum([
-      'cyberops',
-      'workforce-simulation',
-      'xp-cyber-range',
-      'ncl',
-      'independent',
-    ]),
+    category: z.enum(['cyberops', 'workforce-simulation', 'xp-cyber-range', 'ncl', 'independent']),
     description: z.string(),
     tools: z.array(z.string()).min(1),
     actions: z.array(z.string()).min(1),
     outcomes: z.string(),
     images: z
-      .array(
-        z.object({
-          file: z.string(), // filename inside public/images/projects/
-          alt: z.string(),
-          caption: z.string().optional(),
-        }),
-      )
+      .array(z.object({ file: z.string(), alt: z.string(), caption: z.string().optional() }))
       .default([]),
+    links: z.array(z.object({ label: z.string(), href: z.string() })).default([]),
     order: z.number().default(0),
   }),
 });
@@ -36,7 +25,7 @@ const courses = defineCollection({
     code: z.string(),
     title: z.string(),
     status: z.enum(['Completed', 'In Progress']),
-    learned: z.string(), // what you learned + real-world application
+    learned: z.string(),
     order: z.number().default(0),
   }),
 });
@@ -48,7 +37,7 @@ const certifications = defineCollection({
     status: z.enum(['earned', 'completed-training', 'in-progress', 'planned']),
     issuer: z.string().optional(),
     date: z.string().optional(),
-    why: z.string().optional(), // why the target cert fits your career goals
+    why: z.string().optional(),
     order: z.number().default(0),
   }),
 });
