@@ -23,5 +23,8 @@ export const documents = [
   { title: "ISACA IT Audit Fundamentals Certificate (Sept 2026)", file: "isaca-it-audit-fundamentals.pdf" },
   { title: "Google Cybersecurity Professional Certificate (Oct 2024)", file: "google-cybersecurity-cert.pdf" },
   { title: "XP Cyber Range: Malicious Mail Management (redacted report)", file: "Malicious_mail.pdf" },
-  { title: "XP Cyber Range: Strengthening System Security (redacted report)", file: "strength_sys_sec.pdf" },
+  { title: "XP Cyber Range: Helpdesk Fun, User Workstation Nightmares (submission report)", file: "xp-helpdesk-workstation-report.pdf" },
+  { title: "XP Cyber Range: Security Begins and Never Ends with Updates (submission report)", file: "xp-security-updates-report.pdf" },
+  { title: "XP Cyber Range: Interns and HR on the Domain Controller (submission report)", file: "xp-interns-hr-domain-report.pdf" },
+  { title: "XP Cyber Range: Strengthening System Security (submission report)", file: "xp-strengthening-security-report.pdf" },
 ];

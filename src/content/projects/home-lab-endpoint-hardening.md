@@ -12,6 +12,9 @@ actions:
   - "Administered Windows and Linux virtual machines."
   - "Collected SIEM telemetry and ran network security testing."
 outcomes: "Reinforced defensive architecture principles, log-collection workflows, and proactive system hardening techniques that transfer directly to junior IT and security roles."
-images: []
+images:
+  - file: "endpoint_hardening.jpg"
+    alt: "Windows Security settings showing Tamper Protection turned on, with Controlled folder access and Exclusions options"
+    caption: "Endpoint hardening: Tamper Protection enabled."
 order: 5
 ---

@@ -14,7 +14,5 @@ outcomes: "Strengthened my ability to correlate multi-source logs, reduce false 
 images:
   - file: "packet_analysis.jpg"
     alt: "Redacted packet analysis capture from a CyberOps lab"
-  - file: "endpoint_hardening.jpg"
-    alt: "Redacted endpoint hardening configuration screenshot"
 order: 1
 ---
