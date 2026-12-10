@@ -2,13 +2,13 @@ export const profile = {
   academic: {
     college: "Houston City College",
     degree: "Associate of Applied Science (AAS) in Computer Systems Networking (Cybersecurity)",
-    classification: "Sophomore (final semester)",
-    graduation: "December 2026 (Highest Honors)",
+    classification: "Alumnus (Graduate)",
+    graduation: "December 4, 2026 (Highest Honors)",
     priorDegree: "Bachelor of Science in Economics, Université d'État d'Haïti",
   },
 
   intro: [
-    "I am an early-career IT and cybersecurity professional graduating with Highest Honors in December 2026 with an Associate of Applied Science (AAS) in Computer Systems Networking (Cybersecurity) from Houston City College. I have earned Dean's List recognition across multiple semesters and I am a member of Phi Theta Kappa. Alongside my technical studies, I hold a Bachelor of Science in Economics from Université d'État d'Haïti and bring over 10 years of professional experience in operations management, internal controls, training facilitation, and stakeholder engagement.",
+    "I am an early-career IT and cybersecurity professional graduated with Highest Honors in December 2026 with an Associate of Applied Science (AAS) in Computer Systems Networking (Cybersecurity) from Houston City College. I have earned Dean's List recognition across multiple semesters and I am a member of Phi Theta Kappa. Alongside my technical studies, I hold a Bachelor of Science in Economics from Université d'État d'Haïti and bring over 10 years of professional experience in operations management, internal controls, training facilitation, and stakeholder engagement.",
     "My hands-on technical background spans Windows and Linux system administration, network design and troubleshooting, vulnerability assessment, SIEM log analysis, and end-user AV/IT technical support. Certified in ISACA AI Fundamentals, ISACA IT Audit Fundamentals, and Google Cybersecurity, I combine practical defensive security operations with strong governance, risk, and compliance (GRC) discipline.",
   ],
 
@@ -71,7 +71,7 @@ export const profile = {
     {
       degree: "Associate of Applied Science (AAS) in Computer Systems Networking (Cybersecurity)",
       school: "Houston City College, Houston, TX",
-      date: "December 2026",
+      date: "December 4, 2026",
       note: "Dean's List (Spring 2025, Fall 2025, Spring 2026); Phi Theta Kappa",
     },
     {
